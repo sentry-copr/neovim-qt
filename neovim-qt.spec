@@ -21,15 +21,22 @@ Neovim client library and GUI, in Qt5.
 %autosetup
 
 %build
-%cmake -DUSE_SYSTEM_MSGPACK:BOOL=ON \
+
+%cmake -Bbuild \
+       -DUSE_SYSTEM_MSGPACK:BOOL=ON \
        .
-%cmake_build
+
+%make_build -C build
 
 %install
-%cmake_install
+%make_install -C build
+
+mkdir %{buildroot}%{_libdir}
+install -m 755 build/lib/libneovim-qt-gui.so %{buildroot}%{_libdir}/libneovim-qt-gui.so
 
 %files
 %{_bindir}/nvim-qt
+%{_libdir}/libneovim-qt-gui.so
 %{_datadir}/applications/nvim-qt.desktop
 %{_datadir}/icons/hicolor/192x192/apps/nvim-qt.png
 %{_datadir}/nvim-qt/runtime/README.md
