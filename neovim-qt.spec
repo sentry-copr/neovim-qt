@@ -1,6 +1,6 @@
 Name:           neovim-qt
 Version:        0.2.16.1
-Release:        0%{?dist}
+Release:        1%{?dist}
 Summary:        Neovim client library and GUI, in Qt5. 
 
 License:        ISC
@@ -46,4 +46,7 @@ install -m 755 build/lib/libneovim-qt-gui.so %{buildroot}%{_libdir}/libneovim-qt
 %license LICENSE
 
 %changelog
+* Sun Aug 23 2020 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.16.1-1
+- Initial release
+
 
