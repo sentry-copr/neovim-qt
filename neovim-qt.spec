@@ -11,7 +11,7 @@ BuildRequires:  cmake
 BuildRequires:  qt5-qtbase-devel
 BuildRequires:  qt5-qtsvg-devel
 BuildRequires:  msgpack-devel
-BuildRequires:       neovim
+BuildRequires:  neovim
 Requires:       neovim
 
 %description
