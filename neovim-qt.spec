@@ -1,11 +1,11 @@
 Name:           neovim-qt
 Version:        0.2.16.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Neovim client library and GUI, in Qt5. 
 
 License:        ISC
 URL:            https://github.com/equalsraf/neovim-qt
-Source0:        %{url}/archive/v%{version}.tar.gz
+Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  qt5-qtbase-devel
@@ -22,21 +22,17 @@ Neovim client library and GUI, in Qt5.
 
 %build
 
-%cmake -Bbuild \
-       -DUSE_SYSTEM_MSGPACK:BOOL=ON \
-       .
-
-%make_build -C build
+%cmake -DUSE_SYSTEM_MSGPACK:BOOL=ON
+%cmake_build
 
 %install
-%make_install -C build
+%cmake_install
 
 mkdir %{buildroot}%{_libdir}
-install -m 755 build/lib/libneovim-qt-gui.so %{buildroot}%{_libdir}/libneovim-qt-gui.so
+#install -m 755 build/lib/libneovim-qt-gui.so %{buildroot}%{_libdir}/libneovim-qt-gui.so
 
 %files
 %{_bindir}/nvim-qt
-%{_libdir}/libneovim-qt-gui.so
 %{_datadir}/applications/nvim-qt.desktop
 %{_datadir}/icons/hicolor/192x192/apps/nvim-qt.png
 %{_datadir}/nvim-qt/runtime/README.md
@@ -46,6 +42,9 @@ install -m 755 build/lib/libneovim-qt-gui.so %{buildroot}%{_libdir}/libneovim-qt
 %license LICENSE
 
 %changelog
+* Sat Mar 26 2022 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.16.1-2
+- move to out of tree builds
+
 * Sun Aug 23 2020 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.16.1-1
 - Initial release
 
