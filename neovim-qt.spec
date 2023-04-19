@@ -1,6 +1,6 @@
 Name:           neovim-qt
-Version:        0.2.16.1
-Release:        2%{?dist}
+Version:        0.2.17
+Release:        1%{?dist}
 Summary:        Neovim client library and GUI, in Qt5. 
 
 License:        ISC
@@ -35,13 +35,18 @@ mkdir %{buildroot}%{_libdir}
 %{_bindir}/nvim-qt
 %{_datadir}/applications/nvim-qt.desktop
 %{_datadir}/icons/hicolor/192x192/apps/nvim-qt.png
-%{_datadir}/nvim-qt/runtime/README.md
+%{_datadir}/icons/hicolor/scalable/apps/nvim-qt.svg
+%dir %{_datadir}/nvim-qt/
+%{_datadir}/nvim-qt/LICENSE
 %{_datadir}/nvim-qt/runtime/doc/nvim_gui_shim.txt
 %{_datadir}/nvim-qt/runtime/doc/tags
 %{_datadir}/nvim-qt/runtime/plugin/nvim_gui_shim.vim
 %license LICENSE
 
 %changelog
+* Wed Apr 19 2023 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.17-1
+- Update to 0.2.17
+
 * Sat Mar 26 2022 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.16.1-2
 - move to out of tree builds
 
