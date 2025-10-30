@@ -1,5 +1,5 @@
 Name:           neovim-qt
-Version:        0.2.18
+Version:        0.2.19
 Release:        1%{?dist}
 Summary:        Neovim client library and GUI, in Qt5.
 
@@ -44,6 +44,9 @@ mkdir %{buildroot}%{_libdir}
 %license LICENSE
 
 %changelog
+* Thu Oct 30 2025 Jan200101 <sentrycraft123@gmail.com> - 0.2.19-1
+- Update to 0.2.19
+
 * Sat Oct 28 2023 Jan Drögehoff <sentrycraft123@gmail.com> - 0.2.18-1
 - Update to 0.2.18
 
